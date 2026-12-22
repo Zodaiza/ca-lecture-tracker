@@ -10,7 +10,7 @@
     :root {
       --bg: #050811;
       --glass: rgba(15, 23, 42, 0.56);
-      --glass-strong: rgba(13, 19, 36, 0.86);
+      --glass-strong: rgba(13, 19, 36, 0.90);
       --glass-hover: rgba(30, 41, 59, 0.65);
       --border: rgba(255, 255, 255, 0.11);
       --border-soft: rgba(255, 255, 255, 0.06);
@@ -74,7 +74,7 @@
     }
     .btn:hover { background: var(--glass-hover); transform: translateY(-1px); }
     .btn-primary {
-      background: linear-gradient(135deg, rgba(59,130,246,0.9), rgba(37,99,235,0.9));
+      background: linear-gradient(135deg, rgba(59,130,246,0.92), rgba(37,99,235,0.92));
       border-color: rgba(147,197,253,0.45);
       color: #fff;
     }
@@ -112,8 +112,6 @@
       transition: transform 0.18s ease;
     }
     .subject-card:hover { transform: translateY(-2px); }
-
-    /* Crisp inner sheen for liquid glass look */
     .subject-card::before {
       content: '';
       position: absolute;
@@ -269,7 +267,7 @@
       user-select: none;
       border: 2px solid var(--border);
       color: #fff;
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      transition: transform 0.14s ease;
       box-shadow: 0 4px 14px rgba(0,0,0,0.32);
     }
     .bubble:hover { transform: scale(1.09); }
@@ -333,7 +331,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 6, 15, 0.74);
+      background: rgba(3, 6, 15, 0.76);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       display: none;
@@ -350,14 +348,14 @@
       border: 1px solid rgba(255,255,255,0.16);
       border-radius: 22px;
       width: 100%;
-      max-width: 500px;
+      max-width: 480px;
       padding: 24px;
       max-height: 90vh;
       overflow-y: auto;
       box-shadow: 0 28px 70px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.12);
     }
     .modal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
-    .modal-title { font-size: 1.15rem; font-weight: 800; }
+    .modal-title { font-size: 1.2rem; font-weight: 800; }
     .modal-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
     .close-btn { background: none; border: none; color: var(--muted); font-size: 1.4rem; cursor: pointer; line-height: 1; }
 
@@ -388,29 +386,89 @@
     }
     .field input, .field select {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(5, 8, 17, 0.72);
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: rgba(5, 8, 17, 0.75);
       color: var(--text);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
+      font-weight: 600;
       outline: none;
+      transition: border-color 0.15s;
     }
-    .field input:focus { border-color: var(--accent); }
+    .field input:focus { border-color: #93c5fd; }
+
+    /* Lecture Suggestions Pills + Remaining Banner (Matches Screenshot) */
+    .lec-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .lec-sugg-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      padding: 4px 11px;
+      border-radius: 99px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.14s;
+    }
+    .lec-sugg-pill:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .lec-match-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 10px 12px 10px 14px;
+      border-radius: 14px;
+      background: #e2ecf8;
+      color: #0f172a;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+    .lec-match-banner.show { display: flex; }
+    .lec-match-banner.done {
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+    .fill-rem-btn {
+      background: #4b8fe2;
+      color: #ffffff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: filter 0.15s;
+    }
+    .fill-rem-btn:hover { filter: brightness(1.08); }
 
     .pct-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
     .pct-btn {
-      padding: 8px;
-      border-radius: 8px;
+      padding: 9px 8px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      background: rgba(5, 8, 17, 0.65);
+      background: rgba(255, 255, 255, 0.06);
       color: var(--text);
       font-weight: 700;
       font-size: 0.82rem;
       cursor: pointer;
+      transition: 0.15s;
     }
     .pct-btn.active { background: #f8fafc; color: #050811; border-color: #f8fafc; }
-    .range-input { width: 100%; accent-color: var(--accent); }
+    .pct-btn:disabled { opacity: 0.32; cursor: not-allowed; }
+    .range-input { width: 100%; accent-color: #ffffff; }
 
     .toggle-row {
       display: flex;
@@ -465,7 +523,10 @@
     }
 
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+    .modal-footer { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+    .modal-footer .btn { justify-content: center; padding: 11px 16px; border-radius: 12px; font-size: 0.88rem; }
+    .modal-footer .btn-save-white { background: #f8fafc; color: #050811; border-color: #f8fafc; font-weight: 800; }
+    .modal-footer.has-delete { grid-template-columns: auto 1fr 1fr; }
 
     @media (max-width: 600px) {
       .day-row { grid-template-columns: 1fr; gap: 8px; }
@@ -512,7 +573,7 @@
       <div class="modal-header">
         <div>
           <div class="modal-title" id="sessionModalTitle">Add session</div>
-          <div class="modal-sub">Split lectures across days count together as 1</div>
+          <div class="modal-sub">Log a study session for one lecture</div>
         </div>
         <button class="close-btn" onclick="closeModal('sessionModal')">×</button>
       </div>
@@ -524,7 +585,12 @@
 
       <div class="field">
         <label>Lecture No. / Series</label>
-        <input type="text" id="sessLecture" placeholder="e.g. 4.3A or 2A" />
+        <input type="text" id="sessLecture" placeholder="e.g. 4.3A or 2A" autocomplete="off" />
+        <div class="lec-suggestions" id="lecSuggestions"></div>
+        <div class="lec-match-banner" id="lecMatchBanner">
+          <span id="lecMatchText"></span>
+          <button type="button" class="fill-rem-btn" id="fillRemainingBtn">Fill remaining</button>
+        </div>
       </div>
 
       <div class="field">
@@ -535,8 +601,8 @@
           <button type="button" class="pct-btn" data-pct="75">75%</button>
           <button type="button" class="pct-btn" data-pct="100">100%</button>
         </div>
-        <input type="range" min="5" max="100" step="5" id="sessPctRange" class="range-input" />
-        <div style="font-size:0.75rem;color:var(--muted);margin-top:4px;" id="sessPctText">100% watched this session</div>
+        <input type="range" min="0" max="100" step="5" id="sessPctRange" class="range-input" />
+        <div style="font-size:0.78rem;color:var(--muted);margin-top:6px;" id="sessPctText">100% watched this session</div>
       </div>
 
       <div class="two-col">
@@ -550,10 +616,10 @@
         </div>
       </div>
 
-      <div class="modal-footer">
-        <button class="btn btn-danger" id="deleteSessionBtn" style="margin-right:auto;display:none;">Delete</button>
+      <div class="modal-footer" id="sessionModalFooter">
+        <button class="btn btn-danger" id="deleteSessionBtn" style="display:none;">Delete</button>
         <button class="btn" onclick="closeModal('sessionModal')">Cancel</button>
-        <button class="btn btn-primary" id="saveSessionBtn">Save</button>
+        <button class="btn btn-save-white" id="saveSessionBtn">Save</button>
       </div>
     </div>
   </div>
@@ -616,7 +682,7 @@
         <button class="close-btn" onclick="dismissResumeToday()">×</button>
       </div>
       <div id="resumeList"></div>
-      <div class="modal-footer">
+      <div class="modal-footer" style="grid-template-columns:1fr;">
         <button class="btn" onclick="dismissResumeToday()">Dismiss for Today</button>
       </div>
     </div>
@@ -655,6 +721,7 @@
     let editingSessionId = null;
     let selectedSubjectId = state.subjects[0]?.id || '';
     let deferredPrompt = null;
+    let currentRemainingPct = 100;
 
     function loadState() {
       try {
@@ -725,6 +792,18 @@
       return map;
     }
 
+    function getOtherLoggedPct(subjectId, lectureName, excludeSessionId) {
+      const key = (lectureName || '').trim().toLowerCase();
+      if (!key) return 0;
+      return state.sessions
+        .filter(s =>
+          s.id !== excludeSessionId &&
+          s.subjectId === subjectId &&
+          (s.lecture || '').trim().toLowerCase() === key
+        )
+        .reduce((acc, s) => acc + Number(s.pct || 0), 0);
+    }
+
     function calcCompletedForSubject(subjectId) {
       const map = getLectureMapForSubject(subjectId);
       let totalUnits = 0;
@@ -759,7 +838,7 @@
 
     function bubbleBg(color, pct) {
       const c = Math.max(0, Math.min(100, pct));
-      return `linear-gradient(to top, ${color} ${c}%, rgba(255,255,255,0.12) ${c}%)`;
+      return `linear-gradient(to top, ${color} ${c}%, #f1f5f9 ${c}%)`;
     }
 
     function escapeHtml(str) {
@@ -1011,24 +1090,104 @@
       renderModalSubjectPills();
     }
 
+    function pickLectureSuggestion(subjId, label) {
+      selectedSubjectId = subjId;
+      document.getElementById('sessLecture').value = label;
+      renderModalSubjectPills();
+    }
+
+    function renderLectureSuggestionsAndBanner(lecRaw) {
+      const query = lecRaw.trim().toLowerCase();
+      const suggWrap = document.getElementById('lecSuggestions');
+      const banner = document.getElementById('lecMatchBanner');
+      const bannerText = document.getElementById('lecMatchText');
+      const fillBtn = document.getElementById('fillRemainingBtn');
+
+      // Gather existing lectures matching typed text (prefer current subject first)
+      const matches = [];
+      state.subjects.forEach(subj => {
+        const map = getLectureMapForSubject(subj.id);
+        Object.values(map).forEach(item => {
+          if (query && item.label.toLowerCase().includes(query)) {
+            matches.push({ subjectId: subj.id, subjectName: subj.name, label: item.label });
+          }
+        });
+      });
+
+      if (query && matches.length > 0) {
+        suggWrap.innerHTML = matches.slice(0, 5).map(m => `
+          <button type="button" class="lec-sugg-pill"
+            onclick="pickLectureSuggestion('${m.subjectId}', '${escapeHtml(m.label)}')">
+            ${escapeHtml(m.subjectName)} · ${escapeHtml(m.label)}
+          </button>
+        `).join('');
+      } else {
+        suggWrap.innerHTML = '';
+      }
+
+      // Check previously watched % for the selected subject + exact typed lecture
+      const otherPct = getOtherLoggedPct(selectedSubjectId, lecRaw, editingSessionId);
+      const maxAllowed = Math.max(0, 100 - otherPct);
+      currentRemainingPct = maxAllowed;
+
+      if (query && otherPct > 0) {
+        banner.classList.add('show');
+        if (otherPct >= 100) {
+          banner.classList.add('done');
+          bannerText.textContent = `Previously watched: ${otherPct}% · Completed (0% remaining)`;
+          fillBtn.style.display = 'none';
+        } else {
+          banner.classList.remove('done');
+          bannerText.textContent = `Previously watched: ${otherPct}% · Remaining: ${maxAllowed}%`;
+          fillBtn.style.display = 'inline-block';
+        }
+      } else {
+        banner.classList.remove('show', 'done');
+      }
+
+      return { otherPct, maxAllowed };
+    }
+
     function updateBubblePreview() {
-      const subj = state.subjects.find(x => x.id === selectedSubjectId) || { color: '#3b82f6' };
-      const lec = document.getElementById('sessLecture').value.trim() || '-';
-      const pct = Number(document.getElementById('sessPctRange').value || 100);
+      const subj = state.subjects.find(x => x.id === selectedSubjectId) || { color: '#4b8fe2' };
+      const lec = document.getElementById('sessLecture').value.trim();
+      const rangeEl = document.getElementById('sessPctRange');
+
+      const { maxAllowed } = renderLectureSuggestionsAndBanner(lec);
+
+      // Strictly cap slider at remaining %
+      rangeEl.max = maxAllowed > 0 ? maxAllowed : 0;
+      if (Number(rangeEl.value) > maxAllowed) {
+        rangeEl.value = maxAllowed;
+      }
+
+      const pct = Number(rangeEl.value || 0);
       const bubble = document.getElementById('previewBubble');
       bubble.style.background = bubbleBg(subj.color, pct);
       bubble.style.borderColor = subj.color;
-      document.getElementById('previewLabel').textContent = lec;
+      document.getElementById('previewLabel').textContent = lec ? lec.toUpperCase() : '-';
+      document.getElementById('previewLabel').style.color = pct > 48 ? '#ffffff' : '#0f172a';
+      document.getElementById('previewLabel').style.textShadow = pct > 48 ? '0 1px 4px rgba(0,0,0,0.6)' : 'none';
       document.getElementById('sessPctText').textContent = `${pct}% watched this session`;
 
+      // Disable preset buttons that would push total over 100%
       document.querySelectorAll('.pct-btn').forEach(btn => {
-        btn.classList.toggle('active', Number(btn.dataset.pct) === pct);
+        const val = Number(btn.dataset.pct);
+        const disabled = val > maxAllowed;
+        btn.disabled = disabled;
+        btn.classList.toggle('active', !disabled && val === pct);
       });
     }
+
+    document.getElementById('fillRemainingBtn').addEventListener('click', () => {
+      document.getElementById('sessPctRange').value = currentRemainingPct;
+      updateBubblePreview();
+    });
 
     function openAddSession(dateIso, preSubjId, preLec, prePct) {
       editingSessionId = null;
       document.getElementById('sessionModalTitle').textContent = 'Add session';
+      document.getElementById('sessionModalFooter').classList.remove('has-delete');
       selectedSubjectId = preSubjId || state.subjects[0]?.id || '';
       document.getElementById('sessLecture').value = preLec || '';
       document.getElementById('sessPctRange').value = prePct || 100;
@@ -1044,6 +1203,7 @@
       if (!s) return;
       editingSessionId = s.id;
       document.getElementById('sessionModalTitle').textContent = 'Edit session';
+      document.getElementById('sessionModalFooter').classList.add('has-delete');
       selectedSubjectId = s.subjectId;
       document.getElementById('sessLecture').value = s.lecture;
       document.getElementById('sessPctRange').value = s.pct;
@@ -1058,6 +1218,7 @@
     document.getElementById('sessPctRange').addEventListener('input', updateBubblePreview);
     document.querySelectorAll('.pct-btn').forEach(btn => {
       btn.addEventListener('click', () => {
+        if (btn.disabled) return;
         document.getElementById('sessPctRange').value = btn.dataset.pct;
         updateBubblePreview();
       });
@@ -1068,7 +1229,23 @@
       const date = document.getElementById('sessDate').value;
       const pct = Number(document.getElementById('sessPctRange').value || 0);
       const remarks = document.getElementById('sessRemarks').value.trim();
-      if (!lecture || !date || !selectedSubjectId) return alert('Please fill subject, lecture number, and date.');
+
+      if (!lecture || !date || !selectedSubjectId) {
+        return alert('Please fill subject, lecture number, and date.');
+      }
+
+      const otherPct = getOtherLoggedPct(selectedSubjectId, lecture, editingSessionId);
+      const maxAllowed = Math.max(0, 100 - otherPct);
+
+      if (maxAllowed === 0) {
+        return alert(`Lecture ${lecture} is already 100% completed.`);
+      }
+      if (pct <= 0) {
+        return alert('Please select a percentage greater than 0%.');
+      }
+      if (pct > maxAllowed) {
+        return alert(`Only ${maxAllowed}% remaining for Lecture ${lecture} (${otherPct}% already logged).`);
+      }
 
       if (editingSessionId) {
         const idx = state.sessions.findIndex(x => x.id === editingSessionId);
