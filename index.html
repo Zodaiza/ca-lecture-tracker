@@ -398,7 +398,7 @@
     }
     .field input:focus { border-color: #93c5fd; }
 
-    /* Lecture Suggestions Pills + Remaining Banner (Matches Screenshot) */
+    /* Lecture Suggestions Pills + Remaining Banner */
     .lec-suggestions {
       display: flex;
       flex-wrap: wrap;
@@ -416,9 +416,7 @@
       cursor: pointer;
       transition: 0.14s;
     }
-    .lec-sugg-pill:hover {
-      background: rgba(255, 255, 255, 0.22);
-    }
+    .lec-sugg-pill:hover { background: rgba(255, 255, 255, 0.22); }
 
     .lec-match-banner {
       display: none;
@@ -1103,7 +1101,6 @@
       const bannerText = document.getElementById('lecMatchText');
       const fillBtn = document.getElementById('fillRemainingBtn');
 
-      // Gather existing lectures matching typed text (prefer current subject first)
       const matches = [];
       state.subjects.forEach(subj => {
         const map = getLectureMapForSubject(subj.id);
@@ -1125,7 +1122,6 @@
         suggWrap.innerHTML = '';
       }
 
-      // Check previously watched % for the selected subject + exact typed lecture
       const otherPct = getOtherLoggedPct(selectedSubjectId, lecRaw, editingSessionId);
       const maxAllowed = Math.max(0, 100 - otherPct);
       currentRemainingPct = maxAllowed;
@@ -1155,7 +1151,6 @@
 
       const { maxAllowed } = renderLectureSuggestionsAndBanner(lec);
 
-      // Strictly cap slider at remaining %
       rangeEl.max = maxAllowed > 0 ? maxAllowed : 0;
       if (Number(rangeEl.value) > maxAllowed) {
         rangeEl.value = maxAllowed;
@@ -1170,7 +1165,6 @@
       document.getElementById('previewLabel').style.textShadow = pct > 48 ? '0 1px 4px rgba(0,0,0,0.6)' : 'none';
       document.getElementById('sessPctText').textContent = `${pct}% watched this session`;
 
-      // Disable preset buttons that would push total over 100%
       document.querySelectorAll('.pct-btn').forEach(btn => {
         const val = Number(btn.dataset.pct);
         const disabled = val > maxAllowed;
@@ -1348,7 +1342,7 @@
       });
     });
 
-    /* Import / Export */
+    /* Import / Export (supports both old v2 and new backup formats) */
     document.getElementById('exportBtn').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
@@ -1365,16 +1359,47 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(reader.result);
-          if (parsed.subjects && parsed.sessions) {
-            state = parsed;
-            saveState();
-            render();
-            alert('Backup imported successfully.');
-          } else {
-            alert('Invalid JSON backup file.');
+          if (!parsed.subjects || !parsed.sessions) {
+            return alert('Invalid JSON backup file.');
           }
+
+          const paletteMap = {
+            blue: '#2563eb',
+            amber: '#d97706',
+            green: '#10b981',
+            red: '#ef4444',
+            purple: '#8b5cf6'
+          };
+
+          state.title = parsed.title || state.title || 'CA Final Lecture Tracker';
+          state.startDate = parsed.startDate || state.startDate || '2026-12-04';
+          state.commonTargetDate = parsed.commonTargetDate || state.commonTargetDate || '2026-12-30';
+          state.useCommonTarget = parsed.useCommonTarget !== undefined ? parsed.useCommonTarget : true;
+
+          state.subjects = parsed.subjects.map(s => ({
+            id: s.id,
+            name: s.name,
+            total: Number(s.total || 1),
+            color: s.color || paletteMap[s.palette] || '#3b82f6',
+            targetDate: s.targetDate || state.commonTargetDate
+          }));
+
+          state.sessions = parsed.sessions.map(s => ({
+            id: s.id || ('s_' + Date.now() + Math.random()),
+            date: s.date,
+            subjectId: s.subjectId,
+            lecture: (s.lecture ?? s.lectureNo ?? '').toString().trim(),
+            pct: Number(s.pct ?? s.sessionPercent ?? 0),
+            remarks: s.remarks || ''
+          }));
+
+          saveState();
+          render();
+          alert(`Backup imported! Loaded ${state.subjects.length} subjects and ${state.sessions.length} sessions.`);
         } catch {
           alert('Could not read file.');
+        } finally {
+          e.target.value = '';
         }
       };
       reader.readAsText(file);
