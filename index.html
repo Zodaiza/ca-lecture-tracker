@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#e6e9ef" />
   <style>
     :root {
-      /* Light Neumorphic Base (matches screenshot) */
+      /* Light Neumorphic Base */
       --bg: #e6e9ef;
       --surface: #e6e9ef;
       --surface-alt: #eef0f4;
@@ -22,6 +22,10 @@
       --accent-glow: rgba(255, 107, 43, 0.38);
       --success: #22c55e;
       --danger: #ef4444;
+      --pipe-metal: #9ca3af;
+      --pipe-highlight: #d1d5db;
+      --brass: #c58f3a;
+      --brass-dark: #7d561b;
       --neu-out: 8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
       --neu-out-sm: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light);
       --neu-in: inset 5px 5px 12px var(--shadow-dark), inset -5px -5px 12px var(--shadow-light);
@@ -38,6 +42,10 @@
       --shadow-dark: #14161b;
       --shadow-light: #2a2e38;
       --border: rgba(255, 255, 255, 0.05);
+      --pipe-metal: #3f4654;
+      --pipe-highlight: #60697b;
+      --brass: #d49b3d;
+      --brass-dark: #5e3f10;
       --neu-out: 8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
       --neu-out-sm: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light);
       --neu-in: inset 5px 5px 12px var(--shadow-dark), inset -5px -5px 12px var(--shadow-light);
@@ -59,7 +67,27 @@
       transition: background 0.25s ease, color 0.25s ease;
     }
 
-    .container { max-width: 1120px; margin: 0 auto; }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* Steampunk Pipe Overlay Layer (sits behind cards, above bg) */
+    #pipesSvg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: visible;
+    }
+
+    header, .subjects-grid, .summary-grid, .log-panel {
+      position: relative;
+      z-index: 2;
+    }
 
     /* Header */
     header {
@@ -116,9 +144,7 @@
       color: #fff;
       box-shadow: 4px 4px 12px var(--accent-glow), -2px -2px 8px var(--shadow-light);
     }
-    .btn-danger {
-      color: var(--danger);
-    }
+    .btn-danger { color: var(--danger); }
     .color-pill-wrap {
       display: inline-flex;
       align-items: center;
@@ -147,12 +173,12 @@
       color: #fff;
     }
 
-    /* Subject Cards — Neumorphic Frame + Dynamic Progress Fill */
+    /* Subject Cards — Neumorphic Liquid Wave Tank (Bottom → Up) */
     .subjects-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-      margin-bottom: 22px;
+      gap: 24px;
+      margin-bottom: 26px;
     }
 
     .subject-card {
@@ -160,14 +186,108 @@
       padding: 22px 24px;
       position: relative;
       overflow: hidden;
-      box-shadow: var(--neu-out);
-      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--neu-out), inset 0 0 0 1px var(--border);
+      border: 1.5px solid color-mix(in srgb, var(--brass) 32%, var(--border));
       transition: transform 0.18s ease;
     }
     .subject-card:hover { transform: translateY(-2px); }
-    .subject-card-content { position: relative; z-index: 2; color: #fff; }
+
+    /* Inner Tank Container */
+    .liquid-tank {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 25px;
+      overflow: hidden;
+    }
+
+    .liquid-level {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 0%;
+      transition: height 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .liquid-wave-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -18px;
+      height: 22px;
+      overflow: hidden;
+    }
+
+    .wave-track {
+      display: flex;
+      width: 200%;
+      height: 100%;
+      animation: waveFlow 7s linear infinite;
+    }
+    .wave-track.back {
+      position: absolute;
+      top: -3px;
+      left: 0;
+      opacity: 0.45;
+      animation: waveFlowRev 11s linear infinite;
+    }
+    .wave-track svg {
+      width: 50%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes waveFlow {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes waveFlowRev {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    /* Subtle glass sheen across tank */
+    .tank-sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.16) 0%, transparent 40%, rgba(0,0,0,0.08) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Tiny Brass Rivets on Card Corners */
+    .rivet {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f5d287, var(--brass) 60%, var(--brass-dark));
+      box-shadow: 0 1px 2px rgba(0,0,0,0.45);
+      z-index: 3;
+      opacity: 0.78;
+    }
+    .rivet.tl { top: 10px; left: 10px; }
+    .rivet.tr { top: 10px; right: 10px; }
+    .rivet.bl { bottom: 10px; left: 10px; }
+    .rivet.br { bottom: 10px; right: 10px; }
+
+    .subject-card-content {
+      position: relative;
+      z-index: 2;
+      color: var(--text);
+    }
+    body.dark .subject-card-content { color: #f8fafc; }
+
     .subject-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
-    .subject-name { font-size: 1.32rem; font-weight: 800; letter-spacing: 0.02em; text-shadow: 0 1px 6px rgba(0,0,0,0.4); }
+    .subject-name {
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.22);
+    }
     .subject-target-badge {
       display: inline-block;
       margin-top: 5px;
@@ -175,15 +295,16 @@
       font-weight: 700;
       padding: 3px 10px;
       border-radius: 99px;
-      background: rgba(15, 23, 42, 0.38);
+      background: rgba(15, 23, 42, 0.36);
       color: #f8fafc;
+      backdrop-filter: blur(4px);
     }
-    .subject-total-label { font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.08em; text-align: right; text-shadow: 0 1px 5px rgba(0,0,0,0.45); opacity: 0.92; }
-    .subject-total-val { font-size: 1.48rem; font-weight: 800; line-height: 1.1; text-align: right; text-shadow: 0 1px 6px rgba(0,0,0,0.45); }
+    .subject-total-label { font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.08em; text-align: right; opacity: 0.85; }
+    .subject-total-val { font-size: 1.48rem; font-weight: 800; line-height: 1.1; text-align: right; text-shadow: 0 1px 6px rgba(0,0,0,0.22); }
 
     .subject-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
-    .stat-label { font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.06em; text-shadow: 0 1px 5px rgba(0,0,0,0.45); opacity: 0.9; }
-    .stat-val { font-size: 1.38rem; font-weight: 800; margin-top: 2px; text-shadow: 0 1px 6px rgba(0,0,0,0.45); }
+    .stat-label { font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.82; }
+    .stat-val { font-size: 1.38rem; font-weight: 800; margin-top: 2px; text-shadow: 0 1px 6px rgba(0,0,0,0.25); }
 
     .progress-track {
       height: 10px;
@@ -199,7 +320,17 @@
       font-size: 0.74rem;
       margin-top: 7px;
       font-weight: 700;
-      text-shadow: 0 1px 5px rgba(0,0,0,0.45);
+      text-shadow: 0 1px 5px rgba(0,0,0,0.35);
+    }
+
+    /* Animated flow pulse inside steampunk pipes */
+    .pipe-flow {
+      stroke-dasharray: 8 10;
+      animation: pipePulse 1.6s linear infinite;
+    }
+    @keyframes pipePulse {
+      from { stroke-dashoffset: 36; }
+      to { stroke-dashoffset: 0; }
     }
 
     /* Summary Cards */
@@ -207,7 +338,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 18px;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
     .summary-card {
       background: var(--surface);
@@ -235,7 +366,7 @@
     .log-panel {
       background: var(--surface);
       box-shadow: var(--neu-out);
-      border: 1px solid var(--border);
+      border: 1.5px solid color-mix(in srgb, var(--brass) 28%, var(--border));
       border-radius: 26px;
       padding: 22px 24px;
     }
@@ -467,7 +598,6 @@
       outline: none;
     }
 
-    /* Lecture Suggestions Pills + Remaining Banner */
     .lec-suggestions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .lec-sugg-pill {
       background: var(--surface);
@@ -592,14 +722,18 @@
     .modal-footer .btn { justify-content: center; padding: 11px 16px; font-size: 0.88rem; }
     .modal-footer.has-delete { grid-template-columns: auto 1fr 1fr; }
 
-    @media (max-width: 600px) {
+    @media (max-width: 680px) {
       .day-row { grid-template-columns: 1fr; gap: 8px; }
       .subject-edit-top { grid-template-columns: 1fr 66px 38px 32px; }
+      #pipesSvg { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="container" id="appContainer">
+    <!-- Steampunk Piping Overlay -->
+    <svg id="pipesSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+
     <header>
       <div class="brand-row">
         <div class="brand-dot">CA</div>
@@ -626,7 +760,7 @@
 
     <section class="summary-grid" id="summaryGrid"></section>
 
-    <section class="log-panel">
+    <section class="log-panel" id="logPanel">
       <div class="log-header">
         <div class="log-title">Daily Log</div>
         <div class="filter-pills">
@@ -782,8 +916,8 @@
       useCommonTarget: true,
       commonTargetDate: '2026-12-30',
       subjects: [
-        { id: 'afm', name: 'AFM', total: 130, color: '#2563eb', targetDate: '2026-12-30' },
-        { id: 'idt', name: 'IDT', total: 141, color: '#ff6b2b', targetDate: '2026-12-30' }
+        { id: 'afm', name: 'Advanced Financial Management', total: 101, color: '#2563eb', targetDate: '2026-12-31' },
+        { id: 'idt', name: 'Indirect Taxes', total: 141, color: '#ff6b2b', targetDate: '2026-12-31' }
       ],
       sessions: [
         { id: 's1', date: '2026-12-06', subjectId: 'idt', lecture: '4.1', pct: 100, remarks: '' },
@@ -842,17 +976,9 @@
       document.getElementById('quickAccentPicker').value = accent;
     }
 
-    function shadeHex(hex, factor) {
+    function rgbaHex(hex, alpha) {
       const { r, g, b } = hexToRgb(hex);
-      return `rgb(${Math.round(r * factor)}, ${Math.round(g * factor)}, ${Math.round(b * factor)})`;
-    }
-
-    function pastelHex(hex, whiteMix = 0.62) {
-      const { r, g, b } = hexToRgb(hex);
-      const mr = Math.round(r + (255 - r) * whiteMix);
-      const mg = Math.round(g + (255 - g) * whiteMix);
-      const mb = Math.round(b + (255 - b) * whiteMix);
-      return `rgb(${mr}, ${mg}, ${mb})`;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
     }
 
     function fmtDate(iso) {
@@ -948,6 +1074,77 @@
       return Number.isInteger(n) ? n : Number(n.toFixed(1));
     }
 
+    function waveSvgPath(fillColor) {
+      return `
+        <svg viewBox="0 0 120 22" preserveAspectRatio="none">
+          <path d="M0,12 C20,2 40,22 60,12 C80,2 100,22 120,12 L120,22 L0,22 Z" fill="${fillColor}"></path>
+        </svg>
+      `;
+    }
+
+    /* Draw Steampunk Conduit Pipes from Daily Log up to each Subject Card */
+    function drawSteampunkPipes() {
+      const svg = document.getElementById('pipesSvg');
+      const container = document.getElementById('appContainer');
+      const logPanel = document.getElementById('logPanel');
+      const cards = Array.from(document.querySelectorAll('.subject-card'));
+      if (!svg || !container || !logPanel || cards.length === 0) return;
+
+      const cRect = container.getBoundingClientRect();
+      const lRect = logPanel.getBoundingClientRect();
+      const styles = getComputedStyle(document.body);
+      const pipeMetal = styles.getPropertyValue('--pipe-metal').trim() || '#3f4654';
+      const pipeHi = styles.getPropertyValue('--pipe-highlight').trim() || '#60697b';
+      const brass = styles.getPropertyValue('--brass').trim() || '#d49b3d';
+      const brassDark = styles.getPropertyValue('--brass-dark').trim() || '#5e3f10';
+
+      let html = '';
+
+      cards.forEach((card, idx) => {
+        const sRect = card.getBoundingClientRect();
+        const color = card.dataset.color || '#ff6b2b';
+
+        // Outer side routing so pipes frame the Summary row without covering text
+        const goLeft = idx % 2 === 0;
+        const startX = (goLeft ? lRect.left : lRect.right) - cRect.left + (goLeft ? 34 : -34);
+        const startY = lRect.top - cRect.top + 2;
+
+        const targetX = sRect.left - cRect.left + sRect.width * (goLeft ? 0.22 : 0.78);
+        const targetY = sRect.bottom - cRect.top - 2;
+
+        const channelX = goLeft
+          ? Math.max(-18, lRect.left - cRect.left - 18 - (Math.floor(idx / 2) * 14))
+          : Math.min(cRect.width + 18, lRect.right - cRect.left + 18 + (Math.floor(idx / 2) * 14));
+
+        const midY1 = startY - 14;
+        const midY2 = targetY + 14;
+
+        const d = `
+          M ${startX} ${startY}
+          L ${startX} ${midY1}
+          L ${channelX} ${midY1}
+          L ${channelX} ${midY2}
+          L ${targetX} ${midY2}
+          L ${targetX} ${targetY}
+        `;
+
+        // Thick outer pipe casing
+        html += `<path d="${d}" fill="none" stroke="${pipeMetal}" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" opacity="0.92"/>`;
+        // Specular metallic highlight
+        html += `<path d="${d}" fill="none" stroke="${pipeHi}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" opacity="0.45"/>`;
+        // Glowing liquid flow core inside pipe
+        html += `<path d="${d}" fill="none" stroke="${color}" stroke-width="2.6" stroke-linejoin="round" class="pipe-flow" opacity="0.95"/>`;
+
+        // Brass flanges at bottom entry & top subject valve
+        html += `<rect x="${startX - 9}" y="${startY - 6}" width="18" height="8" rx="3" fill="${brass}" stroke="${brassDark}" stroke-width="1.2"/>`;
+        html += `<rect x="${targetX - 10}" y="${targetY - 2}" width="20" height="8" rx="3" fill="${brass}" stroke="${brassDark}" stroke-width="1.2"/>`;
+        // Small elbow pressure collar on side channel
+        html += `<circle cx="${channelX}" cy="${midY2}" r="6" fill="${brass}" stroke="${brassDark}" stroke-width="1.2"/>`;
+      });
+
+      svg.innerHTML = html;
+    }
+
     function render() {
       applyThemeAndAccent();
       document.getElementById('appTitle').textContent = state.title;
@@ -977,12 +1174,31 @@
         combinedDailyNeed += Number(perDay);
         segs.push({ color: subj.color, comp });
 
-        const darkFill = shadeHex(subj.color, 0.78);
-        const lightPastel = pastelHex(subj.color, 0.62);
-        const cardGradient = `linear-gradient(to right, ${darkFill} 0%, ${subj.color} ${pct}%, ${lightPastel} ${Math.min(100, pct + 3)}%, ${lightPastel} 100%)`;
+        const waveFrontColor = rgbaHex(subj.color, 0.85);
+        const waveBackColor = rgbaHex(subj.color, 0.55);
+        const bodyGrad = `linear-gradient(to top, ${rgbaHex(subj.color, 0.96)} 0%, ${rgbaHex(subj.color, 0.78)} 100%)`;
 
         return `
-          <div class="subject-card" style="background: ${cardGradient};">
+          <div class="subject-card" data-color="${subj.color}">
+            <span class="rivet tl"></span><span class="rivet tr"></span>
+            <span class="rivet bl"></span><span class="rivet br"></span>
+
+            <div class="liquid-tank" style="background: ${rgbaHex(subj.color, 0.14)};">
+              <div class="liquid-level" style="height: ${pct}%; background: ${bodyGrad};">
+                <div class="liquid-wave-wrap">
+                  <div class="wave-track back">
+                    ${waveSvgPath(waveBackColor)}
+                    ${waveSvgPath(waveBackColor)}
+                  </div>
+                  <div class="wave-track">
+                    ${waveSvgPath(waveFrontColor)}
+                    ${waveSvgPath(waveFrontColor)}
+                  </div>
+                </div>
+              </div>
+              <div class="tank-sheen"></div>
+            </div>
+
             <div class="subject-card-content">
               <div class="subject-top">
                 <div>
@@ -1073,7 +1289,11 @@
           ${prevRowsHtml || '<div style="padding:18px;text-align:center;color:var(--muted);font-size:0.84rem;">No sessions logged in previous period.</div>'}
         </div>
       `;
+
+      requestAnimationFrame(drawSteampunkPipes);
     }
+
+    window.addEventListener('resize', () => requestAnimationFrame(drawSteampunkPipes));
 
     function renderDayRow(dayIso, isToday) {
       const daySessions = state.sessions.filter(s => s.date === dayIso);
